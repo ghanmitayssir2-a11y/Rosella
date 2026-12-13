@@ -5,12 +5,24 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Rosella Beauty</title>
   <link rel="stylesheet" href="style.css">
+  <script>
+    // Si l'image .png n'existe pas, essayer le même nom en .jpg
+    document.addEventListener('error', e => {
+      const img = e.target;
+      if (img.tagName === 'IMG' && img.src.endsWith('.png')) img.src = img.src.slice(0, -4) + '.jpg';
+    }, true);
+  </script>
 </head>
 <body>
   <header>
     <a class="logo" href="#accueil">Rosella</a>
-    <nav><a href="#categories">Catégories</a><a href="#produits">Produits</a><button id="ouvrir">Panier <b id="compte">0</b></button></nav>
+    <nav>
+      <a href="#categories">Catégories</a>
+      <a href="#produits">Produits</a>
+      <button id="ouvrir">Panier <b id="compte">0</b></button>
+    </nav>
   </header>
+
   <section id="accueil">
     <div class="texte">
       <p class="surtitre">Nouveauté</p>
@@ -18,24 +30,88 @@
       <p>Soins et maquillage pour révéler votre beauté.</p>
       <a class="btn plein" href="#produits">Découvrir</a>
     </div>
-    <div class="image"><img src="hero.jpg" alt="Sérum et crèmes"></div>
+    <div class="image"><img src="hero.png" alt="Sérum et crèmes"></div>
   </section>
-  <div class="ruban" aria-hidden="true"><div><span>✿ Beauté douce &nbsp; ✿ Nouvelle collection &nbsp; ✿ Offres de saison &nbsp; </span><span>✿ Beauté douce &nbsp; ✿ Nouvelle collection &nbsp; ✿ Offres de saison &nbsp; </span><span>✿ Beauté douce &nbsp; ✿ Nouvelle collection &nbsp; ✿ Offres de saison &nbsp; </span><span>✿ Beauté douce &nbsp; ✿ Nouvelle collection &nbsp; ✿ Offres de saison &nbsp; </span></div></div>
-  <div class="atouts reveal"><span>🌿 Ingrédients naturels</span><span>🚚 Livraison rapide</span><span>💬 Commande sur WhatsApp</span></div>
-  <section id="categories"><h2 class="reveal">Nos catégories</h2><div class="cats"><button class="cat reveal" data-cat="makeup" style="--d:0.0s"><img src="makeup.jpg" alt=""><span>Maquillage</span></button><button class="cat reveal" data-cat="skin" style="--d:0.08s"><img src="skin.jpg" alt=""><span>Soin visage</span></button><button class="cat reveal" data-cat="parfum" <img src="parfum.jpg" alt=""><span>Parfums</span></button><button class="cat reveal" data-cat="hair" style="--d:0.24s"><img src="hair.jpg" alt=""><span>Cheveux</span></button><button class="cat reveal" data-cat="body" style="--d:0.32s"><img src="body.jpg" alt=""><span>Corps</span></button><button class="cat reveal" data-cat="tools" style="--d:0.4s"><img src="tools.jpg" alt=""><span>Accessoires</span></button></div></section>
+
+  <div class="ruban" aria-hidden="true"><div>
+    <span>✿ Beauté douce &nbsp; ✿ Nouvelle collection &nbsp; ✿ Offres de saison &nbsp; </span>
+    <span>✿ Beauté douce &nbsp; ✿ Nouvelle collection &nbsp; ✿ Offres de saison &nbsp; </span>
+    <span>✿ Beauté douce &nbsp; ✿ Nouvelle collection &nbsp; ✿ Offres de saison &nbsp; </span>
+    <span>✿ Beauté douce &nbsp; ✿ Nouvelle collection &nbsp; ✿ Offres de saison &nbsp; </span>
+  </div></div>
+
+  <div class="atouts reveal">
+    <span>🌿 Ingrédients naturels</span>
+    <span>🚚 Livraison rapide</span>
+    <span>💬 Commande sur WhatsApp</span>
+  </div>
+
+  <section id="categories">
+    <h2 class="reveal">Nos catégories</h2>
+    <div class="cats">
+      <button class="cat reveal" data-cat="makeup" style="--d:0s"><img src="makeup.png" alt=""><span>Maquillage</span></button>
+      <button class="cat reveal" data-cat="skin" style="--d:.08s"><img src="skin.png" alt=""><span>Soin visage</span></button>
+      <button class="cat reveal" data-cat="parfum" style="--d:.16s"><img src="parfum.png" alt=""><span>Parfums</span></button>
+      <button class="cat reveal" data-cat="hair" style="--d:.24s"><img src="hair.png" alt=""><span>Cheveux</span></button>
+      <button class="cat reveal" data-cat="body" style="--d:.32s"><img src="body.png" alt=""><span>Corps</span></button>
+      <button class="cat reveal" data-cat="tools" style="--d:.4s"><img src="tools.png" alt=""><span>Accessoires</span></button>
+    </div>
+  </section>
+
   <section class="promo reveal">
-    <div><p class="surtitre">Offre limitée</p><h2>-30 % sur votre première commande</h2><a class="btn" href="#produits">J'en profite</a></div>
-    <img src="promo.jpg" alt="Crème et roses">
+    <div>
+      <p class="surtitre">Offre limitée</p>
+      <h2>-30 % sur votre première commande</h2>
+      <a class="btn" href="#produits">J'en profite</a>
+    </div>
+    <img src="promo.png" alt="Crème et roses">
   </section>
-  <section><h2 class="reveal">Selon votre besoin</h2><div class="soucis"><button class="souci reveal" data-nom="Crème hydratante" style="--d:0.0s"><img src="sec.jpg" alt=""><span>Peau sèche</span></button><button class="souci reveal" data-nom="Lotion éclat" style="--d:0.1s"><img src="terne.jpg" alt=""><span>Teint terne</span></button><button class="souci reveal" data-nom="Sérum anti-âge" style="--d:0.2s"><img src="texture.jpg" alt=""><span>Grain de peau</span></button><button class="souci reveal" data-nom="Nettoyant doux" style="--d:0.30000000000000004s"><img src="sensible.jpg" alt=""><span>Peau sensible</span></button></div></section>
-  <section class="routine"><h2 class="reveal">Votre routine</h2><div class="etapes"><div class="etape reveal" style="--d:0.0s"><img src="photos/r1.jpg" alt=""><p><b>1</b> Nettoyer</p></div><div class="etape reveal" style="--d:0.3s"><img src="r2.jpg" alt=""><p><b>2</b> Traiter</p></div><div class="etape reveal" style="--d:0.6s"><img src="photos/r3.jpg" alt=""><p><b>3</b> Hydrater</p></div></div></section>
-  <section id="produits"><h2 class="reveal">Nos produits</h2><button class="btn" id="tout" hidden>Voir tout</button><div class="grille"><article class="produit reveal" data-cat="skin" style="--d:0.0s"><div class="cadre"><img src="toner.jpg" alt="Lotion éclat"></div><h3>Lotion éclat</h3><p>29 DT</p><button class="btn ajouter" data-nom="Lotion éclat" data-prix="29">Ajouter au panier</button></article><article class="produit reveal" data-cat="skin" style="--d:0.1s"><div class="cadre"><img src="serum.jpg" alt="Sérum anti-âge"></div><h3>Sérum anti-âge</h3><p>45 DT</p><button class="btn ajouter" data-nom="Sérum anti-âge" data-prix="45">Ajouter au panier</button></article><article class="produit reveal" data-cat="skin" style="--d:0.2s"><div class="cadre"><img src="creme.jpg" alt="Crème hydratante"></div><h3>Crème hydratante</h3><p>39 DT</p><button class="btn ajouter" data-nom="Crème hydratante" data-prix="39">Ajouter au panier</button></article><article class="produit reveal" data-cat="skin" style="--d:0.1s"><div class="cadre"><img src="nettoyant.jpg" alt="Nettoyant doux"></div><h3>Nettoyant doux</h3><p>25 DT</p><button class="btn ajouter" data-nom="Nettoyant doux" data-prix="25">Ajouter au panier</button></article><article class="produit reveal" data-cat="makeup" style="--d:0.0s"><div class="cadre"><img src="rouge.jpg" alt="Rouge à lèvres mat"></div><h3>Rouge à lèvres mat</h3><p>25 DT</p><button class="btn ajouter" data-nom="Rouge à lèvres mat" data-prix="25">Ajouter au panier</button></article><article class="produit reveal" data-cat="makeup" style="--d:0.1s"><div class="cadre"><img src="makeup.jpg" alt="Set de pinceaux"></div><h3>Set de pinceaux</h3><p>49 DT</p><button class="btn ajouter" data-nom="Set de pinceaux" data-prix="49">Ajouter au panier</button></article><article class="produit reveal" data-cat="parfum" style="--d:0.2s"><div class="cadre"><img src="parfum.jpg" alt="Eau de parfum"></div><h3>Eau de parfum</h3><p>79 DT</p><button class="btn ajouter" data-nom="Eau de parfum" data-prix="79">Ajouter au panier</button></article><article class="produit reveal" data-cat="hair" style="--d:0.30000000000000004s"><div class="cadre"><img src="hair.jpg" alt="Duo cheveux"></div><h3>Duo cheveux</h3><p>42 DT</p><button class="btn ajouter" data-nom="Duo cheveux" data-prix="42">Ajouter au panier</button></article><article class="produit reveal" data-cat="body" style="--d:0.0s"><div class="cadre"><img src="body.jpg" alt="Lait pour le corps"></div><h3>Lait pour le corps</h3><p>35 DT</p><button class="btn ajouter" data-nom="Lait pour le corps" data-prix="35">Ajouter au panier</button></article><article class="produit reveal" data-cat="tools" style="--d:0.1s"><div class="cadre"><img src="tools.jpg" alt="Rouleau de massage"></div><h3>Rouleau de massage</h3><p>22 DT</p><button class="btn ajouter" data-nom="Rouleau de massage" data-prix="22">Ajouter au panier</button></article></div></section>
+
+  <section>
+    <h2 class="reveal">Selon votre besoin</h2>
+    <div class="soucis">
+      <button class="souci reveal" data-nom="Crème hydratante" style="--d:0s"><img src="sec.png" alt=""><span>Peau sèche</span></button>
+      <button class="souci reveal" data-nom="Lotion éclat" style="--d:.1s"><img src="terne.png" alt=""><span>Teint terne</span></button>
+      <button class="souci reveal" data-nom="Sérum anti-âge" style="--d:.2s"><img src="texture.png" alt=""><span>Grain de peau</span></button>
+      <button class="souci reveal" data-nom="Nettoyant doux" style="--d:.3s"><img src="sensible.png" alt=""><span>Peau sensible</span></button>
+    </div>
+  </section>
+
+  <section class="routine">
+    <h2 class="reveal">Votre routine</h2>
+    <div class="etapes">
+      <div class="etape reveal" style="--d:0s"><img src="r1.png" alt=""><p><b>1</b> Nettoyer</p></div>
+      <div class="etape reveal" style="--d:.3s"><img src="r2.png" alt=""><p><b>2</b> Traiter</p></div>
+      <div class="etape reveal" style="--d:.6s"><img src="r3.png" alt=""><p><b>3</b> Hydrater</p></div>
+    </div>
+  </section>
+
+  <section id="produits">
+    <h2 class="reveal">Nos produits</h2>
+    <button class="btn" id="tout" hidden>Voir tout</button>
+    <div class="grille">
+      <article class="produit reveal" data-cat="skin" style="--d:0s"><div class="cadre"><img src="toner.png" alt="Lotion éclat"></div><h3>Lotion éclat</h3><p>29 DT</p><button class="btn ajouter" data-nom="Lotion éclat" data-prix="29">Ajouter au panier</button></article>
+      <article class="produit reveal" data-cat="skin" style="--d:.1s"><div class="cadre"><img src="serum.png" alt="Sérum anti-âge"></div><h3>Sérum anti-âge</h3><p>45 DT</p><button class="btn ajouter" data-nom="Sérum anti-âge" data-prix="45">Ajouter au panier</button></article>
+      <article class="produit reveal" data-cat="skin" style="--d:.2s"><div class="cadre"><img src="creme.png" alt="Crème hydratante"></div><h3>Crème hydratante</h3><p>39 DT</p><button class="btn ajouter" data-nom="Crème hydratante" data-prix="39">Ajouter au panier</button></article>
+      <article class="produit reveal" data-cat="skin" style="--d:.3s"><div class="cadre"><img src="nettoyant.png" alt="Nettoyant doux"></div><h3>Nettoyant doux</h3><p>25 DT</p><button class="btn ajouter" data-nom="Nettoyant doux" data-prix="25">Ajouter au panier</button></article>
+      <article class="produit reveal" data-cat="makeup" style="--d:0s"><div class="cadre"><img src="rouge.png" alt="Rouge à lèvres mat"></div><h3>Rouge à lèvres mat</h3><p>25 DT</p><button class="btn ajouter" data-nom="Rouge à lèvres mat" data-prix="25">Ajouter au panier</button></article>
+      <article class="produit reveal" data-cat="makeup" style="--d:.1s"><div class="cadre"><img src="makeup.png" alt="Set de pinceaux"></div><h3>Set de pinceaux</h3><p>49 DT</p><button class="btn ajouter" data-nom="Set de pinceaux" data-prix="49">Ajouter au panier</button></article>
+      <article class="produit reveal" data-cat="parfum" style="--d:.2s"><div class="cadre"><img src="parfum.png" alt="Eau de parfum"></div><h3>Eau de parfum</h3><p>79 DT</p><button class="btn ajouter" data-nom="Eau de parfum" data-prix="79">Ajouter au panier</button></article>
+      <article class="produit reveal" data-cat="hair" style="--d:.3s"><div class="cadre"><img src="hair.png" alt="Duo cheveux"></div><h3>Duo cheveux</h3><p>42 DT</p><button class="btn ajouter" data-nom="Duo cheveux" data-prix="42">Ajouter au panier</button></article>
+      <article class="produit reveal" data-cat="body" style="--d:0s"><div class="cadre"><img src="body.png" alt="Lait pour le corps"></div><h3>Lait pour le corps</h3><p>35 DT</p><button class="btn ajouter" data-nom="Lait pour le corps" data-prix="35">Ajouter au panier</button></article>
+      <article class="produit reveal" data-cat="tools" style="--d:.1s"><div class="cadre"><img src="tools.png" alt="Rouleau de massage"></div><h3>Rouleau de massage</h3><p>22 DT</p><button class="btn ajouter" data-nom="Rouleau de massage" data-prix="22">Ajouter au panier</button></article>
+    </div>
+  </section>
+
   <aside id="panier" aria-label="Panier">
     <button id="fermer" aria-label="Fermer">✕</button>
-    <h2>Votre panier</h2><ul id="liste"></ul><p id="total"></p>
+    <h2>Votre panier</h2>
+    <ul id="liste"></ul>
+    <p id="total"></p>
     <button class="btn plein" id="commander">Commander sur WhatsApp</button>
   </aside>
+
   <footer>Rosella Beauty · Site exemple : marque et prix fictifs</footer>
   <script src="script.js"></script>
 </body>
-</html>
+      </html>
